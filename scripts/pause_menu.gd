@@ -3,6 +3,8 @@ extends Control
 
 func _ready() -> void:
 	hide()
+	if $muteButton.toggle_mode == true:
+		$"sfx container/sfx_music".play()
 
 func pause_game() -> void:
 	get_tree().paused = true
@@ -29,3 +31,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			resume_game()
 		else:
 			pause_game()
+
+
+
+
+
+
+func _on_mute_button_toggled(toggled_on: bool) -> void:
+	$"sfx container/sfx_music".set_playing(toggled_on)
+
+		

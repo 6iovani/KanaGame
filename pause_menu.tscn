@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" uid="uid://iat738rs0heo" path="res://assets/fonts/FatPixelFont.ttf" id="2_p81d2"]
 [ext_resource type="AudioStream" uid="uid://cde5vve8pbujo" path="res://assets/sounds/sfx/Unpause.wav" id="3_p81d2"]
 [ext_resource type="AudioStream" uid="uid://b8rvg030r8qff" path="res://assets/sounds/sfx/Pause.wav" id="4_2nc7s"]
+[ext_resource type="AudioStream" uid="uid://dmlqxre6nprxv" path="res://assets/sounds/sfx/Kubbi - Ember - 04 Cascade.ogg" id="5_2nc7s"]
 
 [node name="pause_menu" type="Control" unique_id=264539941]
 process_mode = 3
@@ -53,7 +54,22 @@ theme_override_font_sizes/font_size = 30
 text = "Paused"
 horizontal_alignment = 1
 
+[node name="muteButton" type="CheckButton" parent="." unique_id=2140445348]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 582.0
+offset_right = 171.0
+offset_bottom = 624.0
+theme_override_fonts/font = ExtResource("2_p81d2")
+theme_override_font_sizes/font_size = 10
+button_pressed = true
+text = "music"
+expand_icon = true
+
 [node name="sfx container" type="Node" parent="." unique_id=186640493]
+
+[node name="sfx_music" type="AudioStreamPlayer2D" parent="sfx container" unique_id=966022995]
+stream = ExtResource("5_2nc7s")
 
 [node name="sfx_pause" type="AudioStreamPlayer2D" parent="sfx container" unique_id=1975255715]
 stream = ExtResource("3_p81d2")
@@ -63,3 +79,5 @@ stream = ExtResource("4_2nc7s")
 
 [connection signal="pressed" from="VBoxContainer/resumeButton" to="." method="_on_resume_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/backButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="muteButton" to="." method="_on_mute_button_pressed"]
+[connection signal="toggled" from="muteButton" to="." method="_on_mute_button_toggled"]
