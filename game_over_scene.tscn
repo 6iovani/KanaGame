@@ -79,15 +79,15 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="grade" type="RichTextLabel" parent="." unique_id=1914333793]
-offset_left = 236.0
-offset_top = 488.0
-offset_right = 521.0
-offset_bottom = 643.0
+offset_left = 261.0
+offset_top = 536.0
+offset_right = 341.0
+offset_bottom = 607.0
 theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_fonts/normal_font = ExtResource("4_v4qw4")
 theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
-text = "[wave freq=3]grade"
+text = "[wave freq=3]?"
 horizontal_alignment = 1
 vertical_alignment = 1
 

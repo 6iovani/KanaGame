@@ -20,3 +20,4 @@ func display_stats(stats:Array)->void:
 	$incorrect_count.text = "[wave freq=3]incorrect : " + str(stats[2])
 	$correct_count.text = "[wave freq=3]correct : " + str(stats[1])
 	$miss_count.text = "[wave freq=3]misses : " + str(stats[3])
+	$grade.text = "[wave freq=3]" + stats[4]

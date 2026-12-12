@@ -113,4 +113,31 @@ func _on_main_wrong(node_position: Vector2) -> void:
 
 
 func _on_player_player_death() -> void:
-	GameState.final_stats = [score_counter,correct_guess_counter,wrong_guess_counter,missed_counter]
+	var letter_grade = calculate_letter_grade()
+	GameState.final_stats = [score_counter,correct_guess_counter,wrong_guess_counter,missed_counter,letter_grade]
+	
+
+func calculate_letter_grade() -> String:
+	var total_attempts: int = (
+		correct_guess_counter
+		+ wrong_guess_counter
+		+ missed_counter
+	)
+
+	if total_attempts == 0:
+		return "N/A"
+
+	var accuracy: float = (
+		float(correct_guess_counter) / float(total_attempts)
+	) * 100.0
+
+	if accuracy >= 95.0:
+		return "S"
+	elif accuracy >= 90.0:
+		return "A"
+	elif accuracy >= 80.0:
+		return "B"
+	elif accuracy >= 70.0:
+		return "C"
+	else:
+		return "F"
