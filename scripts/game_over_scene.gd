@@ -16,8 +16,9 @@ func _on_back_button_pressed() -> void:
 #score_counter,correct_guess_counter,wrong_guess_counter,missed_counter
 func display_stats(stats:Array)->void:
 	
-	$points.text = "[wave freq=3]points : " + str(stats[0])
-	$incorrect_count.text = "[wave freq=3]incorrect : " + str(stats[2])
-	$correct_count.text = "[wave freq=3]correct : " + str(stats[1])
-	$miss_count.text = "[wave freq=3]misses : " + str(stats[3])
+	$points.text = "[wave freq=3]points - " + str(stats[0])
+	$incorrect_count.text = "[wave freq=3]incorrect - " + str(stats[2])
+	$correct_count.text = "[wave freq=3]correct - " + str(stats[1])
+	$miss_count.text = "[wave freq=3]misses - " + str(stats[3])
+	$time_survived.text = "[wave freq=3]time survived - " + GameState.time_survived
 	$grade.text = "[wave freq=3]" + stats[4]

@@ -14,7 +14,9 @@
 script/source = "extends Node2D
 
 @onready var player = $player
-
+var game_start_time: int = 0
+var game_elapsed_time: float = 0.0
+var game_active: bool = false
 var speed_increase: float = 10.0
 var max_fall_speed: float = 250.0
 signal correct(pos:Vector2)
@@ -32,8 +34,23 @@ func _ready() -> void:
 	$mode_display.text += GameState.selected_mode
 	print(\"selected level: \", GameState.selected_level)
 	$level_display.text += GameState.selected_level
+	
+	game_start_time = Time.get_ticks_msec()
+	game_active = true
 
+func _process(_delta: float) -> void:
+	if not game_active:
+		return
+	game_elapsed_time = (Time.get_ticks_msec() - game_start_time) / 1000.0
+	update_timer_display()
+	
 
+func update_timer_display() -> void:
+	var total_seconds: int = int(game_elapsed_time)
+	var minutes: int = total_seconds / 60
+	var seconds: int = total_seconds % 60
+	$time_label.text = \"%02d:%02d\" % [minutes,seconds] 
+	
 func _on_enter_pressed(input: String) -> void:
 	
 	var kana_list = get_tree().get_nodes_in_group(\"kana\")
@@ -62,6 +79,8 @@ func _on_enter_pressed(input: String) -> void:
 
 
 func _on_player_death()-> void:
+	game_active = false
+	GameState.time_survived = $time_label.text
 	get_tree().change_scene_to_file(\"res://game_over_scene.tscn\")
 
 
@@ -129,6 +148,17 @@ stream = ExtResource("7_lgr22")
 [node name="sfx_wrong" type="AudioStreamPlayer2D" parent="sfx container" unique_id=418191388]
 stream = ExtResource("6_lgr22")
 volume_db = 12.0
+
+[node name="time_label" type="RichTextLabel" parent="." unique_id=1462135556]
+offset_left = 7.0
+offset_top = 297.0
+offset_right = 160.0
+offset_bottom = 331.0
+theme_override_fonts/normal_font = ExtResource("2_fos0i")
+theme_override_font_sizes/normal_font_size = 9
+text = "Time"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="correct" from="." to="player/UI/miss_label" method="_on_main_correct"]
 [connection signal="wrong" from="." to="player/UI/miss_label" method="_on_main_wrong"]

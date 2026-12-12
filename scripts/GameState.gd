@@ -4,7 +4,9 @@ var selected_mode:String
 var selected_difficulty:float
 var selected_level:String
 var player_health:int
+var time_survived:String
 var final_stats:Array = []
+
 
 
 func set_player_health() -> int:
